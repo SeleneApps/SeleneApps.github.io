@@ -122,3 +122,25 @@ section[id],article[id],div[id]{scroll-margin-top:24px}
  .compact-cta{padding-top:22px;padding-bottom:45px}
 }
 @media(max-width:380px){.hero-visual{min-height:485px}.float-note{padding:8px 11px;bottom:34px}.phone{width:min(280px,calc(100vw - 48px))}.hero h1{font-size:49px}.subhero h1{font-size:48px}}
+
+/* The original Selene mascot, used as a quiet decorative accent. */
+.mascot-accent{display:block;height:auto;object-fit:contain;pointer-events:none;user-select:none}
+.contact-teaser-action{position:relative;padding-right:108px}
+.mascot-wave{position:absolute;width:82px;right:4px;bottom:0}
+.faq-list{position:relative}
+.mascot-reader{position:absolute;top:24px;left:calc(100% + 40px);width:116px}
+.summary-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.summary-heading .kicker{margin:0}
+.mascot-stretch{width:62px}
+@media(max-width:1110px){.mascot-reader{display:none}}
+@media(max-width:960px){.contact-teaser-action{padding-right:92px}.mascot-wave{width:72px}}
+@media(max-width:420px){.contact-teaser-action{padding-right:65px}.mascot-wave{width:54px;right:0}.mascot-stretch{width:54px}}
+@media(max-width:350px){.contact-teaser-action{padding-right:0}.mascot-wave{position:static;align-self:flex-end}}
+/* Keep form fields visibly outlined for keyboard navigation. */
+.contact-field input:focus-visible,.contact-field textarea:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
+@media(prefers-reduced-motion:no-preference){
+ .store,.pillbtn,.textlink,.launch-link,.app-card a,.legal-links a,.switch,.choice,.play,#dialToggle{transition-property:transform,box-shadow,background-color,color,border-color,scale;transition-duration:.2s}
+ .store:active,.pillbtn:active:not(:disabled),.textlink:active,.launch-link:active,.app-card a:active,.legal-links a:active,.switch:active,.choice:active,.play:active,#dialToggle:active{scale:.97}
+ .faq-item summary{transition:background-color .15s ease}
+ .faq-item summary:active{background:#f8f4ec}
+}

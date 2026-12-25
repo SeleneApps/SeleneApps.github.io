@@ -10,7 +10,6 @@
       links.inert=!desktop.matches&&!open;
       menu.setAttribute('aria-expanded',String(open));
       menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
-      menu.textContent=open?'×':'☰';
     }
     menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
     links.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));

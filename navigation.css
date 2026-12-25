@@ -40,3 +40,22 @@
  .site-footer .footer-links{justify-content:flex-start;gap:10px 14px}
 }
 @media(prefers-reduced-motion:reduce){.site-nav *,.site-footer *{transition:none!important}}
+
+/* A compact menu icon with the same motion language as the disclosure panels. */
+.site-nav .menu{width:42px;height:42px;padding:0;align-items:center;justify-content:center}
+.menu-icon{display:grid;gap:4px;width:20px;pointer-events:none}
+.menu-icon>span{display:block;height:2px;width:20px;border-radius:2px;background:currentColor;transition:transform .28s cubic-bezier(.25,.8,.25,1),opacity .2s ease}
+.site-nav .menu[aria-expanded=true] .menu-icon>span:first-child{transform:translateY(6px) rotate(45deg)}
+.site-nav .menu[aria-expanded=true] .menu-icon>span:nth-child(2){opacity:0;transform:scaleX(.3)}
+.site-nav .menu[aria-expanded=true] .menu-icon>span:last-child{transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:960px){html.js .site-nav .menu{display:grid}}
+/* Remove distracting native pointer flashes, without removing keyboard focus. */
+a,button,summary,input,textarea{-webkit-tap-highlight-color:transparent}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+@media(prefers-reduced-motion:no-preference){
+ .site-nav .navlinks a,.site-footer .footer-links a,.site-nav .menu{transition:color .2s,scale .16s ease}
+ .site-nav .navlinks a:active,.site-footer .footer-links a:active,.site-nav .menu:active{scale:.97;color:#a63d2b}
+ .site-nav>.pillbtn{transition:transform .25s,box-shadow .25s,scale .16s ease}
+ .site-nav>.pillbtn:active{scale:.97}
+}
