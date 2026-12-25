@@ -42,8 +42,9 @@ section[id],article[id],div[id]{scroll-margin-top:24px}
 .feature-overview .app-card h3{margin:8px 0 6px;font-size:28px}
 .feature-overview .app-card p{font-size:13px;line-height:1.7;max-width:300px}
 .feature-overview .app-card a{align-self:flex-start;margin-top:auto;padding-top:20px;font-size:12px}
-.preview-label{position:absolute;bottom:2px;left:0;right:0;text-align:center;color:var(--muted);font-size:11px}
-.hero-visual{min-width:0}
+.preview-label{position:static;grid-row:2;text-align:center;color:var(--muted);font-size:11px;line-height:1.4}
+.hero-visual{min-width:0;min-height:540px;grid-template-rows:auto auto;align-content:center;row-gap:20px;padding-bottom:5px}
+.hero-visual .phone{grid-row:1}
 .section-links{display:flex;gap:14px 22px;align-items:center;flex-wrap:wrap;margin-top:26px}
 .textlink{display:inline-flex;align-items:center;color:var(--ink);font-weight:600;font-size:13px;text-decoration:underline;text-underline-offset:4px;transition:color .25s}
 .textlink:hover{color:var(--coral)}
@@ -97,10 +98,10 @@ section[id],article[id],div[id]{scroll-margin-top:24px}
 .contact-resources{padding-top:12px;padding-bottom:65px}
 .contact-note a{color:inherit;text-underline-offset:3px}
 @media(max-width:800px){
- .hero-visual{min-height:490px}
+ .hero-visual{min-height:510px}
  .halo{width:min(340px,calc(100vw - 28px));height:min(340px,calc(100vw - 28px))}
  .phone{width:min(300px,calc(100vw - 48px))}
- .preview-label{bottom:0}
+ 
  .home-philosophy{padding-top:15px;padding-bottom:30px}
  .home-overview{padding-top:28px;padding-bottom:20px}
  .feature-overview .app-card{min-height:0}
@@ -120,4 +121,4 @@ section[id],article[id],div[id]{scroll-margin-top:24px}
  .contact-hero+.section{padding-top:8px;padding-bottom:30px}
  .compact-cta{padding-top:22px;padding-bottom:45px}
 }
-@media(max-width:380px){.hero-visual{min-height:444px}.float-note{padding:8px 11px;bottom:34px}.phone{width:min(280px,calc(100vw - 48px))}.hero h1{font-size:49px}.subhero h1{font-size:48px}}
+@media(max-width:380px){.hero-visual{min-height:485px}.float-note{padding:8px 11px;bottom:34px}.phone{width:min(280px,calc(100vw - 48px))}.hero h1{font-size:49px}.subhero h1{font-size:48px}}
