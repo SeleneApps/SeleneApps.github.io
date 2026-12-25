@@ -130,8 +130,8 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
    <h2 id="contactHeading">Let's talk.</h2>
    <p>Have a question, a suggestion, or feedback about Selene? Leave us a message.</p>
   </div>
-  <form class="contact-form" id="contactForm" method="post" aria-describedby="contactNote">
-   <fieldset id="contactFields" disabled>
+  <form class="contact-form" id="contactForm" action="https://formspree.io/f/mnpvlpok" method="post" aria-describedby="contactNote">
+   <fieldset id="contactFields">
     <div class="contact-row">
      <div class="contact-field"><label for="contactName">Name (optional)</label><input id="contactName" name="name" autocomplete="name" maxlength="100" placeholder="Your name"></div>
      <div class="contact-field"><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
@@ -139,7 +139,7 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
     <div class="contact-field"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="5" required maxlength="3000" placeholder="How can we help?"></textarea></div>
     <button class="pillbtn" type="submit" id="contactSubmit">Send message <span aria-hidden="true">↗</span></button>
    </fieldset>
-   <p class="contact-note" id="contactNote">Contact form coming soon. Messages cannot be sent yet.</p>
+   <p class="contact-note" id="contactNote">Your email is used to reply to your message. Submissions are processed by Formspree.</p>
    <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
   </form>
  </div>
@@ -172,9 +172,8 @@ play.addEventListener('click',()=>{if(interval){clearInterval(interval);interval
 renderTimer();
 document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('mobile-open')));
 
-/* Set this to the verified form endpoint when the contact service is ready.
-   Never add the recipient email address to this public file. */
-const contactEndpoint = '';
+/* Formspree handles delivery without exposing the recipient address. */
+const contactEndpoint = 'https://formspree.io/f/mnpvlpok';
 const contactForm = document.getElementById('contactForm');
 const contactFields = document.getElementById('contactFields');
 const contactButton = document.getElementById('contactSubmit');
