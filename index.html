@@ -137,7 +137,7 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
    <label class="launch-consent"><input type="checkbox" name="launch_consent" value="yes" required><span>I agree to receive a one-time email announcing the launch of Selene Focus. <a href="privacy.html#launch-notifications">Privacy details</a>.</span></label>
    <input type="hidden" name="source" value="Selene Focus launch waitlist">
    <input type="hidden" name="consent_version" value="2026-12-25">
-   <p class="launch-note" id="waitlistNote">One email. No spam. You can withdraw your consent at any time using our <a href="#contact">contact form</a>.</p>
+   <p class="launch-note" id="waitlistNote">One email. No spam. Formspree processes your signup. You can withdraw your consent at any time using our <a href="#contact">contact form</a>.</p>
    <p class="contact-status" id="waitlistStatus" role="status" aria-live="polite"></p>
   </form>
  </div>
@@ -159,7 +159,7 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
     <div class="contact-field"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="5" required maxlength="3000" placeholder="How can we help?"></textarea></div>
     <button class="pillbtn" type="submit" id="contactSubmit">Send message <span aria-hidden="true">↗</span></button>
    </fieldset>
-   <p class="contact-note" id="contactNote">Your email is used to reply to your message. Submissions are processed by Formspree.</p>
+   <p class="contact-note" id="contactNote">Your email and message are used to reply to you; your name is optional. Formspree processes your submission. <a href="privacy.html#website-contact" style="text-decoration:underline">Privacy details</a>.</p>
    <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
   </form>
  </div>
@@ -197,12 +197,10 @@ const contactEndpoint = 'https://formspree.io/f/mnpvlpok';
 const contactForm = document.getElementById('contactForm');
 const contactFields = document.getElementById('contactFields');
 const contactButton = document.getElementById('contactSubmit');
-const contactNote = document.getElementById('contactNote');
 const contactStatus = document.getElementById('contactStatus');
 if (contactEndpoint) {
   contactForm.action = contactEndpoint;
   contactFields.disabled = false;
-  contactNote.textContent = 'Your email is used to reply to your message. Submissions are processed by Formspree.';
 }
 contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
