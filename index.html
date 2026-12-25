@@ -29,12 +29,19 @@ html.js .reveal[data-reveal-from="right"]{transform:translate3d(18px,0,0)}
 html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-from="right"].is-visible{transform:translate3d(0,0,0)}
 @media(prefers-reduced-motion:reduce){html.js .reveal,html.js .reveal.is-visible{opacity:1;transform:none;transition:none;will-change:auto}}
 
+
+/* Contact */
+.contact-panel{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,6vw,80px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(25px,5vw,56px);box-shadow:var(--shadow)}
+.contact-copy h2{margin:12px 0 16px}.contact-copy p{color:var(--muted);max-width:320px;margin:0;line-height:1.75}
+.contact-form{min-width:0}.contact-form fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;gap:15px}.contact-form fieldset:disabled{opacity:.7}.contact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.contact-field{display:grid;gap:6px;min-width:0}.contact-field label{font-size:12px;font-weight:600}.contact-field input,.contact-field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:12px 14px;outline:none;transition:border-color .25s,box-shadow .25s}.contact-field textarea{resize:vertical;min-height:120px}.contact-field input:focus,.contact-field textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px #eb573d18}.contact-form .pillbtn{justify-self:start;display:inline-flex;align-items:center;gap:8px}.contact-form .pillbtn:disabled{cursor:not-allowed;transform:none;box-shadow:none}.contact-note{font-size:12px;color:var(--muted);margin:12px 0 0}.contact-status{font-size:12px;margin:12px 0 0;color:var(--muted)}.contact-status:empty{display:none}.contact-status[data-state="success"]{color:#238a50}.contact-status[data-state="error"]{color:#ae3c2b}
+@media(max-width:800px){.contact-panel{grid-template-columns:1fr}.contact-copy h2{margin-top:8px}.contact-row{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header class="wrap nav">
   <a class="brand" href="#inicio"><span class="moon">☾</span> selene<span style="font-weight:400;color:#8a847a">apps</span></a>
-  <nav class="navlinks" aria-label="Main navigation"><a href="#filosofia">Philosophy</a><a href="#apps">Apps</a><a href="#estadisticas">Your Progress</a><a href="#privacidad">Privacy</a></nav>
+  <nav class="navlinks" aria-label="Main navigation"><a href="#filosofia">Philosophy</a><a href="#apps">Apps</a><a href="#estadisticas">Your Progress</a><a href="#privacidad">Privacy</a><a href="#contact">Contact</a></nav>
   <a class="pillbtn" href="#descargar">Download the app ↗</a>
   <button class="menu" aria-label="Open navigation" onclick="document.querySelector('.navlinks').classList.toggle('mobile-open')">☰</button>
 </header>
@@ -115,10 +122,32 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
 <section class="cta wrap reveal">
  <div class="kicker">Make room for what matters</div><h2>Your next big idea deserves your full attention.</h2><p>Start with one small boundary. See how much space it can create.</p><a class="pillbtn" href="#descargar">Discover Selene Focus ↗</a>
 </section>
+
+<section class="wrap section" id="contact" aria-labelledby="contactHeading">
+ <div class="contact-panel reveal">
+  <div class="contact-copy">
+   <div class="kicker">Contact</div>
+   <h2 id="contactHeading">Let's talk.</h2>
+   <p>Have a question, a suggestion, or feedback about Selene? Leave us a message.</p>
+  </div>
+  <form class="contact-form" id="contactForm" action="https://formspree.io/f/mnpvlpok" method="post" aria-describedby="contactNote">
+   <fieldset id="contactFields">
+    <div class="contact-row">
+     <div class="contact-field"><label for="contactName">Name (optional)</label><input id="contactName" name="name" autocomplete="name" maxlength="100" placeholder="Your name"></div>
+     <div class="contact-field"><label for="contactEmail">Email</label><input id="contactEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
+    </div>
+    <div class="contact-field"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="5" required maxlength="3000" placeholder="How can we help?"></textarea></div>
+    <button class="pillbtn" type="submit" id="contactSubmit">Send message <span aria-hidden="true">↗</span></button>
+   </fieldset>
+   <p class="contact-note" id="contactNote">Your email is used to reply to your message. Submissions are processed by Formspree.</p>
+   <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+  </form>
+ </div>
+</section>
 </main>
 <footer class="footer">
  <div class="wrap">
-  <div class="footer-top reveal"><a class="brand" href="#inicio"><span class="moon">☾</span> selene<span style="font-weight:400;color:#8a847a">apps</span></a><div class="footer-links"><a href="#privacidad">Privacy policy</a><a href="#privacidad">Permissions & data safety</a><a href="#apps">Instagram ↗</a><a href="#apps">Contact ↗</a></div></div>
+  <div class="footer-top reveal"><a class="brand" href="#inicio"><span class="moon">☾</span> selene<span style="font-weight:400;color:#8a847a">apps</span></a><div class="footer-links"><a href="#privacidad">Privacy policy</a><a href="#privacidad">Permissions & data safety</a><a href="#apps">Instagram ↗</a><a href="#contact">Contact ↗</a></div></div>
   <div class="footer-bottom reveal"><span class="copyright">© 2026 Selene Apps. Made with intention.</span><div class="footer-signature"><svg class="footer-mark" viewBox="0 0 418 80" role="img" aria-label="Sleeping cat and z z" xmlns="http://www.w3.org/2000/svg">
   <g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M29 17 C17 17 10 25 10 38 C10 51 18 58 31 58 H69"/>
@@ -142,6 +171,37 @@ document.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{
 play.addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;play.textContent='▶';label.textContent='Session paused';return}if(remaining===0)remaining=duration;play.textContent='Ⅱ';label.textContent='Focus session in progress';interval=setInterval(()=>{remaining--;renderTimer();if(remaining<=0){clearInterval(interval);interval=null;play.textContent='↻';label.textContent='Session complete'}},1000)});
 renderTimer();
 document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('mobile-open')));
+
+/* Formspree handles delivery without exposing the recipient address. */
+const contactEndpoint = 'https://formspree.io/f/mnpvlpok';
+const contactForm = document.getElementById('contactForm');
+const contactFields = document.getElementById('contactFields');
+const contactButton = document.getElementById('contactSubmit');
+const contactNote = document.getElementById('contactNote');
+const contactStatus = document.getElementById('contactStatus');
+if (contactEndpoint) {
+  contactForm.action = contactEndpoint;
+  contactFields.disabled = false;
+  contactNote.textContent = 'Your email is used to reply to your message. Submissions are processed by Formspree.';
+}
+contactForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (!contactEndpoint || !contactForm.reportValidity()) return;
+  contactButton.disabled = true;
+  contactStatus.dataset.state = '';
+  contactStatus.textContent = 'Sending…';
+  try {
+    const response = await fetch(contactEndpoint, {method: 'POST', body: new FormData(contactForm), headers: {'Accept': 'application/json'}});
+    if (!response.ok) throw new Error('Submission failed');
+    contactForm.reset();
+    contactStatus.dataset.state = 'success';
+    contactStatus.textContent = 'Thank you! Your message has been sent.';
+  } catch {
+    contactStatus.dataset.state = 'error';
+    contactStatus.textContent = 'Your message could not be sent. Please try again.';
+  } finally { contactButton.disabled = false; }
+});
+
 // Reveal sections as they enter the viewport; once revealed, they stay visible.
 document.documentElement.classList.add('js');
 const revealItems=[...document.querySelectorAll('.reveal')];
