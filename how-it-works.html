@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf9f5">
+<meta name="description" content="Learn how Selene Focus is designed to work, understand the Android permissions, continuous blocking, optional timers, schedules and the launch FAQ.">
+<title>How it works — Selene Focus | Selene Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="navigation.css?v=2">
+<script src="site.js?v=2" defer></script>
+</head>
+<body>
+<header class="wrap nav site-nav">
+  <a class="brand" href="./" aria-label="Selene Apps home"><span class="moon" aria-hidden="true">☾</span> selene<span class="brand-sub">apps</span></a>
+  <nav class="navlinks" id="mainNavigation" aria-label="Main navigation"><a href="./">Home</a><a href="features.html">Features</a><a href="how-it-works.html" aria-current="page">How it works</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a class="mobile-join" href="./#waitlist">Notify me at launch ↗</a></nav>
+  <a class="pillbtn" href="./#waitlist">Notify me at launch ↗</a>
+  <button type="button" class="menu" id="siteMenu" aria-label="Open navigation" aria-controls="mainNavigation" aria-expanded="false">☰</button>
+</header>
+<main id="main"><section class="wrap subhero guide-hero"><div class="reveal"><div class="eyebrow"><span class="dot"></span> A simple starting point</div><h1>Set it once.<br><em>Give yourself space.</em></h1><p class="lead">Selene Focus is a different kind of focus tool: choose what distracts you, turn on protection, and go about your day. Here's how the Android development build is designed to work.</p><div class="section-links"><a class="pillbtn" href="#setup">Read the setup ↗</a><a class="textlink" href="#faq">Frequently asked questions ↗</a></div></div><aside class="guide-aside reveal"><div class="kicker">The important part</div><h2>Blocking is the foundation.</h2><p>Use a timer only when you want an intentional session. The blocker is designed to work outside a timer, with the permissions needed to detect apps and supported sites.</p><a class="textlink" href="features.html#blocking">Explore continuous blocking ↗</a></aside></section>
+<section class="wrap section" id="setup"><div class="section-head reveal"><div><div class="kicker">Getting started</div><h2>Three small steps.</h2></div><p>These steps describe the development build. Device settings and the final setup flow may differ by Android version and release.</p></div><ol class="step-list" data-reveal-group>
+<li class="step-card reveal"><span class="step-num" aria-hidden="true">01</span><div><h3>Choose your boundaries.</h3><p>Select the distracting apps and, where supported, websites you want Selene Focus to block. You control which items are on the list.</p></div></li>
+<li class="step-card reveal"><span class="step-num" aria-hidden="true">02</span><div><h3>Understand and enable permissions.</h3><p>Android requires special permissions for the blocker and its usage insights. Review what each permission accesses before deciding whether to enable it.</p><a class="textlink" href="#permissions-guide">See permission details ↗</a></div></li>
+<li class="step-card reveal"><span class="step-num" aria-hidden="true">03</span><div><h3>Turn protection on.</h3><p>With the required permissions enabled, switch blocking on for your selected rules. It is intended to keep working quietly while you use other apps. Scheduling and a focus timer are additional tools, not prerequisites for continuous blocking.</p></div></li>
+</ol></section>
+<section class="wrap section permission-guide" id="permissions-guide"><div class="section-head reveal"><div><div class="kicker">Permissions, explained</div><h2>Know what you enable.</h2></div><p>Android gives you control over what the app can access. The current development build and its limitations are described in the Privacy Policy.</p></div><div class="permission-cards" data-reveal-group>
+<article class="detail-card reveal"><span class="tag">Required for blocking</span><h3>Accessibility Service</h3><p>Detects foreground apps and attempts to identify domains in supported browsers, including while Selene Focus isn't open. Browser detection is being restricted before public release; read the current development limitation.</p><a class="textlink" href="privacy.html#permissions">Read the disclosure ↗</a></article>
+<article class="detail-card reveal"><span class="tag light">Used for insights</span><h3>Usage Access</h3><p>The development build uses Android's usage information to calculate screen-time charts and estimated time saved. Access can be revoked in system settings.</p><a class="textlink" href="privacy.html#disclosures">Read the details ↗</a></article>
+<article class="detail-card reveal"><span class="tag light">Optional</span><h3>Notifications</h3><p>On Android 13 and later, notification permission lets Selene show its current blocking state. You can turn the permission off in Android settings.</p><a class="textlink" href="privacy.html#permissions">Read all permissions ↗</a></article>
+</div></section>
+<section class="wrap section faq-section" id="faq"><div class="section-head reveal"><div><div class="kicker">Common questions</div><h2>A few things to know.</h2></div><p>We want to make Selene clear, even before launch.</p></div><div class="faq-list">
+<details class="faq-item"><summary>Is Selene Focus available now?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">Not yet. Selene Focus is currently in development for Android and is being prepared for Google Play. There is no confirmed public release date. <a href='./#waitlist'>Join the one-time launch notification list</a> to hear when it becomes available.</div></details>
+<details class="faq-item"><summary>Do I have to start a timer to block distractions?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">No timer is intended to be required for continuous blocking. Once you enable protection and the necessary Android permissions, the selected blocking rules are designed to apply. The optional timer is for dedicated focus sessions.</div></details>
+<details class="faq-item"><summary>Can I block apps and individual websites?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">The development build lets you choose apps and domains. Website blocking depends on your browser, Android version and permissions; detection is being refined for the public release.</div></details>
+<details class="faq-item"><summary>Can I schedule blocking?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">The development build includes scheduling for recurring boundaries. It is separate from the focus-session timer and continuous blocking.</div></details>
+<details class="faq-item"><summary>Can I change or disable protection?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">Yes, the app is designed around the user's own blocking choices. You can also review or revoke Accessibility and Usage Access in Android Settings. Android battery management and device behavior may affect background operation.</div></details>
+<details class="faq-item"><summary>What does “time saved” mean?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">It is an estimate based on available usage and blocking information, not an exact measurement of how you would otherwise spend your time. The figures in the website preview are sample values.</div></details>
+<details class="faq-item"><summary>Does Selene track me?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">Selene Focus is designed for on-device focus and blocking-data processing. Our current <a href='privacy.html#privacy-policy'>Privacy Policy</a> is transparent about the development build, its permissions, and separate website services. The final release and any billing integration will need their own verification.</div></details>
+<details class="faq-item"><summary>Where can I ask a question or make a privacy request?<span class="faq-icon" aria-hidden="true">+</span></summary><div class="faq-answer">You can reach Selene Apps through the <a href='contact.html#contact'>dedicated contact page</a>. See the <a href='privacy.html#website-contact'>website and support notice</a> for information about form submissions and your privacy rights.</div></details>
+</div></section>
+<section class="wrap section compact-cta"><div class="launch-card reveal"><span class="launch-moon" aria-hidden="true">☾</span><h2>Ready when Selene is.</h2><p class="launch-description">One email when the Android app is available on Google Play.</p><a class="pillbtn" href="./#waitlist">Notify me at launch ↗</a></div></section></main>
+<footer class="footer site-footer"><div class="wrap">
+ <div class="footer-top"><a class="brand" href="./" aria-label="Selene Apps home"><span class="moon" aria-hidden="true">☾</span> selene<span class="brand-sub">apps</span></a><div class="footer-links"><a href="./">Home</a><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="privacy.html#privacy-policy">Privacy policy</a><a href="privacy.html#terms">Terms &amp; conditions</a><a href="privacy.html#permissions">Permissions &amp; data safety</a><a href="https://www.instagram.com/selene._.apps/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div>
+ <div class="footer-bottom"><span class="copyright">© 2026 Selene Apps. Made with intention.</span><div class="footer-signature"><svg class="footer-mark" viewBox="0 0 418 80" role="img" aria-label="Sleeping cat and z z" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 17 C17 17 10 25 10 38 C10 51 18 58 31 58 H69"/>
+    <path d="M111 10 C98 10 91 19 91 34 C91 48 99 59 113 59 C128 59 137 50 137 37 C137 24 129 16 117 16 C107 16 101 23 101 33 C101 41 106 47 113 47 C119 47 123 43 123 37 C123 32 120 29 116 29"/>
+    <path d="M174 11 L174 38 C174 52 183 60 198 60 C213 60 222 52 222 38 L222 11 L199 28 Z"/>
+  </g>
+  <g fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="500">
+    <text x="276" y="58">z</text>
+    <text x="365" y="58">z</text>
+  </g>
+</svg><span>Less noise. More life.</span></div></div>
+ </div></footer>
+
+</body>
+</html>

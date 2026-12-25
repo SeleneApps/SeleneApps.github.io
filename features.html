@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf9f5">
+<meta name="description" content="Explore continuous app and website blocking, optional schedules, focus sessions, sample insights and widgets in the Selene Focus Android development build.">
+<title>Features — Selene Focus | Selene Apps</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css?v=2">
+<link rel="stylesheet" href="navigation.css?v=2">
+<script src="site.js?v=2" defer></script>
+</head>
+<body>
+<header class="wrap nav site-nav">
+  <a class="brand" href="./" aria-label="Selene Apps home"><span class="moon" aria-hidden="true">☾</span> selene<span class="brand-sub">apps</span></a>
+  <nav class="navlinks" id="mainNavigation" aria-label="Main navigation"><a href="./">Home</a><a href="features.html" aria-current="page">Features</a><a href="how-it-works.html">How it works</a><a href="privacy.html">Privacy</a><a href="contact.html">Contact</a><a class="mobile-join" href="./#waitlist">Notify me at launch ↗</a></nav>
+  <a class="pillbtn" href="./#waitlist">Notify me at launch ↗</a>
+  <button type="button" class="menu" id="siteMenu" aria-label="Open navigation" aria-controls="mainNavigation" aria-expanded="false">☰</button>
+</header>
+<main id="main"><section class="wrap subhero features-hero"><div class="reveal"><div class="eyebrow"><span class="dot"></span> Selene Focus · Product preview</div><h1>Find your focus.<br><em>Keep it.</em></h1><p class="lead">Selene is built around a blocker that can stay on, so you don't need to start a focus session every time you want to keep distractions away.</p><div class="section-links"><a class="pillbtn" href="#blocking">Explore the features ↗</a><a class="textlink" href="how-it-works.html">See setup ↗</a></div></div><aside class="feature-summary reveal" aria-label="Core features"><div class="kicker">One quiet system</div><div class="summary-row"><span class="summary-label">01 / Protection</span><strong>Selected apps and sites</strong></div><div class="summary-row"><span class="summary-label">02 / Routine</span><strong>Continuous or scheduled</strong></div><div class="summary-row"><span class="summary-label">03 / Clarity</span><strong>Sessions and estimated insights</strong></div><div class="demo-caption">Current Android development build · not publicly released.</div></aside></section>
+<section class="wrap section demo-section"><div class="section-head reveal"><div><div class="kicker">Try a few details</div><h2>Designed to feel simple.</h2></div><p>These are interactive website previews with sample values. They do not read data from your phone or change its settings.</p></div>
+<div class="bento" data-reveal-group>
+  <article class="tile tile-large reveal" id="blocking">
+   <div class="tile-top"><span class="tag">01 / SMART BLOCKING</span><span class="tag light">Always block</span></div>
+   <h3>Your attention, on your terms.</h3><p>Choose the apps you want to block. With protection enabled, the chosen rules are intended to apply without starting a timer.</p>
+   <div class="app-list" id="appList">
+    <div class="app-row"><div class="app-info"><span class="app-icon">◎</span><span>Instagram<small>Social · Distraction</small></span></div><button class="switch" role="switch" aria-checked="true" aria-label="Block Instagram"></button></div>
+    <div class="app-row"><div class="app-info"><span class="app-icon">♪</span><span>TikTok<small>Social · Video</small></span></div><button class="switch" role="switch" aria-checked="true" aria-label="Block TikTok"></button></div>
+    <div class="app-row"><div class="app-info"><span class="app-icon">◉</span><span>Chrome<small>Browser · Web</small></span></div><button class="switch" role="switch" aria-checked="false" aria-label="Block Chrome"></button></div>
+    <div class="app-row"><div class="app-info"><span class="app-icon">✉</span><span>WhatsApp<small>Messaging</small></span></div><button class="switch" role="switch" aria-checked="true" aria-label="Block WhatsApp"></button></div>
+   </div>
+   <div class="tile-bottom"><span id="blockedCount">3 apps selected</span><span>Illustrative app list</span></div>
+  </article>
+  <article class="tile reveal" id="timer">
+   <div class="tile-top"><span class="tag">02 / DEEP WORK</span><span class="tag light">Focus timer</span></div>
+   <h3>Find your rhythm.</h3><p>An optional timed focus session. Try the timer preview without affecting your device.</p>
+   <div class="timer-display" id="timerDisplay">25:00</div>
+   <div class="choices" id="timeChoices"><button class="choice">15m</button><button class="choice active">25m</button><button class="choice">45m</button><button class="choice">60m</button></div>
+   <div class="timer-actions"><button class="play" id="timerPlay" aria-label="Start timer">▶</button><div class="progress"><span id="timerProgress"></span></div></div>
+   <div class="tile-bottom"><span id="timerLabel">Ready when you are</span><span>Timer demo only</span></div>
+  </article>
+  <article class="tile reveal" id="insights">
+   <div class="tile-top"><span class="tag">03 / CLARITY</span><span class="tag light">Sample data</span></div>
+   <h3>Your time is yours again.</h3>
+   <div class="stat-line"><strong>26m+</strong><span>estimated time saved</span></div>
+   <div class="chart" aria-label="Illustrative usage chart, sample values"><div class="barcol"><div class="bar" style="height:42%"></div>M</div><div class="barcol"><div class="bar" style="height:65%"></div>T</div><div class="barcol"><div class="bar" style="height:52%"></div>W</div><div class="barcol"><div class="bar today" style="height:82%"></div>T</div><div class="barcol"><div class="bar" style="height:35%"></div>F</div><div class="barcol"><div class="bar" style="height:60%"></div>S</div><div class="barcol"><div class="bar" style="height:24%"></div>S</div></div>
+   <span class="privacy">✓ Designed for on-device focus processing</span>
+  </article>
+ </div></section>
+<section class="wrap section additional-section" aria-labelledby="additionalTitle"><div class="section-head reveal"><div><div class="kicker">Make it yours</div><h2 id="additionalTitle">A calmer daily routine.</h2></div><p>Continuous protection does the everyday work. The other tools are there when you need them.</p></div><div class="detail-grid" data-reveal-group>
+<article class="detail-card reveal" id="websites"><div class="kicker">Website blocking</div><h3>Go beyond apps.</h3><p>Choose specific domains to block in supported browsers, rather than having to block the entire browser. Browser detection is still being refined for release; supported behavior depends on your browser and Android version.</p><a class="textlink" href="privacy.html#permissions">Understand permissions ↗</a></article>
+<article class="detail-card reveal" id="schedules"><div class="kicker">Scheduled boundaries</div><h3>Make recurring time count.</h3><p>Configure schedules for the times you want protection to apply automatically. Scheduling is separate from the optional focus timer, and continuous blocking remains the central idea.</p><a class="textlink" href="how-it-works.html#setup">See how it works ↗</a></article>
+<article class="detail-card reveal"><div class="kicker">Home-screen widgets</div><h3>Less opening, more doing.</h3><p>The Android widget is designed to bring the blocking state to your home screen, so you can check your focus setup at a glance.</p><a class="textlink" href="how-it-works.html#faq">Read the FAQ ↗</a></article>
+<article class="detail-card reveal"><div class="kicker">Local focus data</div><h3>Know what is being used.</h3><p>In the reviewed development source, focus settings and usage metrics are intended to be processed on the device. Read our privacy notice for the current technical details and limitations.</p><a class="textlink" href="privacy.html#privacy-policy">Read the privacy policy ↗</a></article>
+</div></section><section class="wrap section compact-cta"><div class="launch-card reveal"><span class="launch-moon" aria-hidden="true">☾</span><h2>Make room for what matters.</h2><p class="launch-description">Selene Focus is being prepared for Google Play. Join the one-time launch notification list.</p><a class="pillbtn" href="./#waitlist">Notify me at launch ↗</a></div></section></main>
+<footer class="footer site-footer"><div class="wrap">
+ <div class="footer-top"><a class="brand" href="./" aria-label="Selene Apps home"><span class="moon" aria-hidden="true">☾</span> selene<span class="brand-sub">apps</span></a><div class="footer-links"><a href="./">Home</a><a href="features.html">Features</a><a href="how-it-works.html">How it works</a><a href="contact.html">Contact</a><a href="privacy.html#privacy-policy">Privacy policy</a><a href="privacy.html#terms">Terms &amp; conditions</a><a href="privacy.html#permissions">Permissions &amp; data safety</a><a href="https://www.instagram.com/selene._.apps/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></div></div>
+ <div class="footer-bottom"><span class="copyright">© 2026 Selene Apps. Made with intention.</span><div class="footer-signature"><svg class="footer-mark" viewBox="0 0 418 80" role="img" aria-label="Sleeping cat and z z" xmlns="http://www.w3.org/2000/svg">
+  <g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 17 C17 17 10 25 10 38 C10 51 18 58 31 58 H69"/>
+    <path d="M111 10 C98 10 91 19 91 34 C91 48 99 59 113 59 C128 59 137 50 137 37 C137 24 129 16 117 16 C107 16 101 23 101 33 C101 41 106 47 113 47 C119 47 123 43 123 37 C123 32 120 29 116 29"/>
+    <path d="M174 11 L174 38 C174 52 183 60 198 60 C213 60 222 52 222 38 L222 11 L199 28 Z"/>
+  </g>
+  <g fill="currentColor" font-family="Arial, Helvetica, sans-serif" font-size="54" font-weight="500">
+    <text x="276" y="58">z</text>
+    <text x="365" y="58">z</text>
+  </g>
+</svg><span>Less noise. More life.</span></div></div>
+ </div></footer>
+<script>
+document.querySelectorAll('.switch').forEach(s=>s.addEventListener('click',()=>{s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true');const count=[...document.querySelectorAll('.switch')].filter(x=>x.getAttribute('aria-checked')==='true').length;document.getElementById('blockedCount').textContent=count+' apps selected'}));
+let duration=25*60,remaining=duration,interval=null;const display=document.getElementById('timerDisplay'),play=document.getElementById('timerPlay'),progress=document.getElementById('timerProgress'),label=document.getElementById('timerLabel');
+function renderTimer(){display.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');progress.style.width=((duration-remaining)/duration*100)+'%'}
+document.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{if(interval)clearInterval(interval);interval=null;play.textContent='▶';play.setAttribute('aria-label','Start timer');document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));c.classList.add('active');duration=parseInt(c.textContent)*60;remaining=duration;label.textContent='Ready when you are';renderTimer()}));
+play.addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;play.textContent='▶';play.setAttribute('aria-label','Resume timer');label.textContent='Session paused';return}if(remaining===0)remaining=duration;play.textContent='Ⅱ';play.setAttribute('aria-label','Pause timer');label.textContent='Focus session in progress';interval=setInterval(()=>{remaining--;renderTimer();if(remaining<=0){clearInterval(interval);interval=null;play.textContent='↻';play.setAttribute('aria-label','Restart timer');label.textContent='Session complete'}},1000)});
+renderTimer();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* A single navigation and footer style for every Selene page, including legal pages. */
+.site-nav.wrap,.site-footer .wrap{width:min(1160px,calc(100% - 48px));margin-inline:auto}
+.site-nav{position:relative;min-height:82px;height:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line)}
+.site-nav .brand,.site-footer .brand{display:flex;align-items:center;gap:10px;flex-shrink:0;font:700 19px var(--sans);letter-spacing:-.04em;text-decoration:none}
+.site-nav .brand-sub,.site-footer .brand-sub{font-weight:400;color:#8a847a;margin-left:-7px}
+.site-nav .moon,.site-footer .moon{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:16px}
+.site-nav .navlinks{display:flex;align-items:center;gap:clamp(18px,2.4vw,32px);font-size:13px}
+.site-nav .navlinks a{color:#625f58;text-decoration:none;font-weight:500;white-space:nowrap;transition:color .2s}
+.site-nav .navlinks a:hover,.site-nav .navlinks a[aria-current=page]{color:#a63d2b}
+.site-nav .navlinks a[aria-current=page]{text-decoration:underline;text-decoration-color:var(--coral);text-underline-offset:6px}
+.site-nav .navlinks .mobile-join{display:none}
+.site-nav>.pillbtn{display:inline-flex;align-items:center;flex-shrink:0;background:var(--ink);color:white;text-decoration:none;border:0;border-radius:99px;padding:13px 20px;font:600 13px var(--sans);transition:transform .25s,box-shadow .25s}
+.site-nav>.pillbtn:hover{color:white;transform:translateY(-2px);box-shadow:0 8px 20px #14141422}
+.site-nav .menu{display:none;border:1px solid transparent;border-radius:10px;background:transparent;color:var(--ink);font-size:24px;padding:5px 10px;cursor:pointer}
+.site-nav a:focus-visible,.site-nav button:focus-visible,.site-footer a:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
+.site-footer{border-top:1px solid var(--line);background:#f2efe9;padding:36px 0 25px}
+.site-footer .wrap{display:block}
+.site-footer .footer-top{display:flex;align-items:flex-start;justify-content:space-between;gap:25px;padding-bottom:28px;border-bottom:1px solid #e3ded4}
+.site-footer .footer-links{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 20px;color:#777168;font-size:11px}
+.site-footer .footer-links a{text-decoration:none;line-height:1.7}
+.site-footer .footer-links a:hover{color:#a63d2b;text-decoration:underline}
+.site-footer .footer-bottom{display:flex;flex-direction:column;align-items:flex-start;gap:22px;padding-top:20px;color:#999287;font-size:10px}
+.site-footer .footer-signature{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.site-footer .footer-mark{display:block;width:210px;height:40px;color:#171717;overflow:visible}
+.site-footer .footer-signature span{font-size:13px;color:#999287;letter-spacing:-.02em}
+@media(max-width:960px){
+ .site-nav.wrap,.site-footer .wrap{width:min(calc(100% - 34px),850px)}
+ .site-nav{min-height:70px;flex-wrap:wrap;gap:12px;padding:8px 0}
+ .site-nav>.pillbtn{display:none}
+ .site-nav .navlinks{order:3;flex-direction:column;align-items:stretch;width:100%;gap:0; padding:0 0 10px}
+ .site-nav .navlinks a{display:block;padding:11px 6px}
+ .site-nav .navlinks .mobile-join{display:block;color:#a63d2b}
+ html.js .site-nav .menu{display:block}
+ html.js .site-nav .navlinks{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;width:auto;padding:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:0 0 17px 17px;box-shadow:0 12px 30px #342a1814;z-index:30}
+ html.js .site-nav .navlinks.mobile-open{display:flex}
+}
+@media(max-width:800px){
+ .site-nav.wrap,.site-footer .wrap{width:min(calc(100% - 34px),600px)}
+ .site-footer .footer-top{flex-direction:column;align-items:flex-start}
+ .site-footer .footer-links{justify-content:flex-start;gap:10px 14px}
+}
+@media(prefers-reduced-motion:reduce){.site-nav *,.site-footer *{transition:none!important}}
