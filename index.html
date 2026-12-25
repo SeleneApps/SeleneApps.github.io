@@ -36,6 +36,7 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
 .contact-form{min-width:0}.contact-form fieldset{margin:0;padding:0;border:0;min-width:0;display:grid;gap:15px}.contact-form fieldset:disabled{opacity:.7}.contact-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.contact-field{display:grid;gap:6px;min-width:0}.contact-field label{font-size:12px;font-weight:600}.contact-field input,.contact-field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;padding:12px 14px;outline:none;transition:border-color .25s,box-shadow .25s}.contact-field textarea{resize:vertical;min-height:120px}.contact-field input:focus,.contact-field textarea:focus{border-color:var(--coral);box-shadow:0 0 0 3px #eb573d18}.contact-form .pillbtn{justify-self:start;display:inline-flex;align-items:center;gap:8px}.contact-form .pillbtn:disabled{cursor:not-allowed;transform:none;box-shadow:none}.contact-note{font-size:12px;color:var(--muted);margin:12px 0 0}.contact-status{font-size:12px;margin:12px 0 0;color:var(--muted)}.contact-status:empty{display:none}.contact-status[data-state="success"]{color:#238a50}.contact-status[data-state="error"]{color:#ae3c2b}
 @media(max-width:800px){.contact-panel{grid-template-columns:1fr}.contact-copy h2{margin-top:8px}.contact-row{grid-template-columns:1fr}}
 
+.legal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.legal-links a{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:12px;font-weight:600;transition:color .25s,border-color .25s}.legal-links a:hover{color:var(--coral);border-color:var(--coral)}.legal-links a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 </style>
 </head>
 <body>
@@ -110,6 +111,7 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
   <div><div class="kicker" style="color:#f18a75">Our philosophy</div><h2>Technology should bring you back to life.</h2><p>We don’t design to keep you on a screen longer. We create thoughtful tools that help you step away and return to your ideas, your projects, and your world.</p></div>
   <div class="values"><div class="value"><i>◌</i><b>Lightweight</b><span>Fast, simple, and free from visual clutter.</span></div><div class="value"><i>⌁</i><b>Private</b><span>No tracking. No selling your data.</span></div><div class="value"><i>✳</i><b>Mindful</b><span>Made to protect your attention.</span></div><div class="value"><i>♡</i><b>Ad-free</b><span>Your experience, uninterrupted.</span></div></div>
  </div>
+ <div class="legal-links reveal" aria-label="Legal documents"><a href="privacy.html#privacy-policy">Privacy Policy <span aria-hidden="true">↗</span></a><a href="privacy.html#terms">Terms &amp; Conditions <span aria-hidden="true">↗</span></a><a href="privacy.html#permissions">Permissions &amp; Data Safety <span aria-hidden="true">↗</span></a></div>
 </section>
 <section class="wrap section" id="apps">
  <div class="section-head reveal"><div><div class="kicker">The Selene ecosystem</div><h2>One suite. More room to think.</h2></div><p>Thoughtful tools for students, creators, and anyone who wants to work with intention.</p></div>
@@ -147,7 +149,7 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
 </main>
 <footer class="footer">
  <div class="wrap">
-  <div class="footer-top reveal"><a class="brand" href="#inicio"><span class="moon">☾</span> selene<span style="font-weight:400;color:#8a847a">apps</span></a><div class="footer-links"><a href="#privacidad">Privacy policy</a><a href="#privacidad">Permissions & data safety</a><a href="#apps">Instagram ↗</a><a href="#contact">Contact ↗</a></div></div>
+  <div class="footer-top reveal"><a class="brand" href="#inicio"><span class="moon">☾</span> selene<span style="font-weight:400;color:#8a847a">apps</span></a><div class="footer-links"><a href="privacy.html#privacy-policy">Privacy policy</a><a href="privacy.html#terms">Terms &amp; conditions</a><a href="privacy.html#permissions">Permissions &amp; data safety</a><a href="#apps">Instagram ↗</a><a href="#contact">Contact ↗</a></div></div>
   <div class="footer-bottom reveal"><span class="copyright">© 2026 Selene Apps. Made with intention.</span><div class="footer-signature"><svg class="footer-mark" viewBox="0 0 418 80" role="img" aria-label="Sleeping cat and z z" xmlns="http://www.w3.org/2000/svg">
   <g fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
     <path d="M29 17 C17 17 10 25 10 38 C10 51 18 58 31 58 H69"/>
