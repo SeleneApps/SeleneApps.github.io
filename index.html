@@ -37,6 +37,8 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
 @media(max-width:800px){.contact-panel{grid-template-columns:1fr}.contact-copy h2{margin-top:8px}.contact-row{grid-template-columns:1fr}}
 
 .legal-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}.legal-links a{display:inline-flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:99px;background:var(--card);font-size:12px;font-weight:600;transition:color .25s,border-color .25s}.legal-links a:hover{color:var(--coral);border-color:var(--coral)}.legal-links a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+/* Launch waitlist */
+.launch-link{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:4px;transition:color .25s}.launch-link:hover{color:var(--coral)}.launch-link:focus-visible,.launch-consent a:focus-visible,.launch-note a:focus-visible{outline:2px solid var(--coral);outline-offset:3px}.launch-card{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(28px,6vw,68px) clamp(20px,5vw,56px);box-shadow:var(--shadow)}.launch-moon{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 20px;border-radius:50%;background:var(--ink);color:var(--paper);font-size:23px}.launch-card h2{max-width:680px;margin:0 auto 12px}.launch-card .launch-description{max-width:480px;margin:0 auto 28px;color:var(--muted);font-size:15px}.waitlist-form{max-width:540px;margin:auto;text-align:left}.waitlist-row{display:flex;align-items:end;gap:10px}.waitlist-row .contact-field{flex:1;min-width:0}.waitlist-row .pillbtn{min-height:44px;white-space:nowrap;display:flex;align-items:center;justify-content:center;gap:8px}.waitlist-row .pillbtn:disabled{opacity:.6;transform:none;cursor:not-allowed}.launch-consent{display:flex;gap:9px;align-items:flex-start;font-size:12px;line-height:1.55;margin-top:16px;color:var(--muted);cursor:pointer}.launch-consent input{accent-color:var(--coral);width:17px;height:17px;flex-shrink:0;margin:1px 0 0}.launch-consent a,.launch-note a{text-decoration:underline;text-underline-offset:3px}.launch-card .launch-note{margin:12px 0 0;font-size:11px;color:var(--muted)}.launch-card .contact-status{margin:10px 0 0;font-size:13px}.launch-card .contact-status[data-state=success]{color:#238a50}.launch-card .contact-status[data-state=error]{color:#ae3c2b}@media(max-width:550px){.waitlist-row{flex-direction:column;align-items:stretch}.waitlist-row .pillbtn{width:100%}.launch-card h2{font-size:clamp(36px,10vw,50px)}}
 </style>
 </head>
 <body>
@@ -56,6 +58,7 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
    <a class="store" href="#apps"><span class="symbol">▶</span><span><small>COMING SOON</small>Google Play</span></a>
    <a class="store" href="#apps"><span class="symbol">◉</span><span><small>COMING SOON</small>App Store</span></a>
   </div>
+  <a class="launch-link" href="#waitlist">Notify me at launch <span aria-hidden="true">↗</span></a>
   <div class="fine">Lightweight by design · Ad-free · Your attention belongs to you</div>
  </div>
  <div class="hero-visual is-on reveal" data-reveal-from="right" id="heroVisual">
@@ -121,8 +124,23 @@ html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-
   <article class="app-card reveal"><div class="app-icon">☾</div><h3>Selene Apps</h3><p>Small digital tools, thoughtfully made and built to last.</p><a href="#filosofia">Our philosophy ↗</a></article>
  </div>
 </section>
-<section class="cta wrap reveal">
- <div class="kicker">Make room for what matters</div><h2>Your next big idea deserves your full attention.</h2><p>Start with one small boundary. See how much space it can create.</p><a class="pillbtn" href="#descargar">Discover Selene Focus ↗</a>
+<section class="cta wrap" id="waitlist" aria-labelledby="waitlistHeading">
+ <div class="launch-card reveal">
+  <span class="launch-moon" aria-hidden="true">☾</span>
+  <h2 id="waitlistHeading">Your focus journey begins soon.</h2>
+  <p class="launch-description">Be the first to know when Selene Focus is available on Google Play.</p>
+  <form id="waitlistForm" class="waitlist-form" action="https://formspree.io/f/myejlerz" method="post" aria-describedby="waitlistNote">
+   <div class="waitlist-row">
+    <div class="contact-field"><label for="waitlistEmail">Email address</label><input id="waitlistEmail" type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
+    <button class="pillbtn" type="submit" id="waitlistSubmit">Notify me at launch <span aria-hidden="true">↗</span></button>
+   </div>
+   <label class="launch-consent"><input type="checkbox" name="launch_consent" value="yes" required><span>I agree to receive a one-time email announcing the launch of Selene Focus. <a href="privacy.html#launch-notifications">Privacy details</a>.</span></label>
+   <input type="hidden" name="source" value="Selene Focus launch waitlist">
+   <input type="hidden" name="consent_version" value="2026-12-25">
+   <p class="launch-note" id="waitlistNote">One email. No spam. You can withdraw your consent at any time using our <a href="#contact">contact form</a>.</p>
+   <p class="contact-status" id="waitlistStatus" role="status" aria-live="polite"></p>
+  </form>
+ </div>
 </section>
 
 <section class="wrap section" id="contact" aria-labelledby="contactHeading">
@@ -202,6 +220,29 @@ contactForm.addEventListener('submit', async (event) => {
     contactStatus.dataset.state = 'error';
     contactStatus.textContent = 'Your message could not be sent. Please try again.';
   } finally { contactButton.disabled = false; }
+});
+
+// Launch waitlist (separate Formspree form)
+const waitlistForm = document.getElementById('waitlistForm');
+const waitlistButton = document.getElementById('waitlistSubmit');
+const waitlistStatus = document.getElementById('waitlistStatus');
+waitlistForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  if (waitlistButton.disabled || !waitlistForm.reportValidity()) return;
+  const payload = new FormData(waitlistForm);
+  waitlistButton.disabled = true;
+  waitlistStatus.dataset.state = '';
+  waitlistStatus.textContent = 'Signing you up…';
+  try {
+    const response = await fetch(waitlistForm.action, {method: 'POST', body: payload, headers: {'Accept': 'application/json'}});
+    if (!response.ok) throw new Error('Subscription failed');
+    waitlistForm.reset();
+    waitlistStatus.dataset.state = 'success';
+    waitlistStatus.textContent = 'You’re on the list! We’ll email you when Selene Focus is available.';
+  } catch {
+    waitlistStatus.dataset.state = 'error';
+    waitlistStatus.textContent = 'We couldn’t save your signup. Please try again.';
+  } finally { waitlistButton.disabled = false; }
 });
 
 // Reveal sections as they enter the viewport; once revealed, they stay visible.
