@@ -31,8 +31,8 @@
  .site-nav .navlinks a{display:block;padding:11px 6px}
  .site-nav .navlinks .mobile-join{display:block;color:#a63d2b}
  html.js .site-nav .menu{display:block}
- html.js .site-nav .navlinks{display:none;position:absolute;top:calc(100% - 1px);left:0;right:0;width:auto;padding:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:0 0 17px 17px;box-shadow:0 12px 30px #342a1814;z-index:30}
- html.js .site-nav .navlinks.mobile-open{display:flex}
+ html.js .site-nav .navlinks{display:flex;position:absolute;top:calc(100% - 1px);left:0;right:0;width:auto;padding:12px 18px;background:var(--card);border:1px solid var(--line);border-radius:0 0 17px 17px;box-shadow:0 12px 30px #342a1814;z-index:30;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-5px);clip-path:inset(-35px -35px 100% -35px);transition:clip-path .3s cubic-bezier(.25,.8,.25,1),opacity .24s ease,transform .3s cubic-bezier(.25,.8,.25,1),visibility 0s linear .3s}
+ html.js .site-nav .navlinks.mobile-open{visibility:visible;opacity:1;pointer-events:auto;transform:none;clip-path:inset(-35px -35px -35px -35px);transition-delay:0s}
 }
 @media(max-width:800px){
  .site-nav.wrap,.site-footer .wrap{width:min(calc(100% - 34px),600px)}

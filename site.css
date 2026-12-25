@@ -89,8 +89,8 @@ section[id],article[id],div[id]{scroll-margin-top:24px}
 .faq-item summary::-webkit-details-marker{display:none}
 .faq-item summary:focus-visible{outline-offset:-3px}
 .faq-icon{font-size:23px;font-weight:400;color:var(--coral);line-height:1;transition:transform .2s}
-.faq-item[open] .faq-icon{transform:rotate(45deg)}
-.faq-item[open] summary{color:#7d3929}
+.faq-item[open]:not([data-closing]) .faq-icon{transform:rotate(45deg)}
+.faq-item[open]:not([data-closing]) summary{color:#7d3929}
 .faq-answer{padding:0 24px 23px;color:var(--muted);font-size:14px;line-height:1.8}
 .faq-answer a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .contact-hero{padding-bottom:30px}
