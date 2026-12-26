@@ -57,7 +57,7 @@
     <div class="contact-field"><label for="contactMessage">Message</label><textarea id="contactMessage" name="message" rows="5" required maxlength="3000" placeholder="How can we help?"></textarea></div>
     <button class="pillbtn" type="submit" id="contactSubmit">Send message <span aria-hidden="true">↗</span></button>
    </fieldset>
-   <p class="contact-note" id="contactNote">Your email and message are used to reply to you; your name is optional. Formspree processes your submission. <a href="privacy.html#website-contact" style="text-decoration:underline">Privacy details</a>.</p>
+   <p class="contact-note" id="contactNote">Your email and message are used to reply to you; your name is optional. Formspree processes your submission. You may be asked to complete an anti-spam check before Formspree confirms receipt. <a href="privacy.html#website-contact" style="text-decoration:underline">Privacy details</a>.</p>
    <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
   </form>
  </div>
@@ -78,35 +78,28 @@
 </svg><span>Less noise. More life.</span></div></div>
  </div></footer>
 <script>
-/* Formspree handles delivery without exposing the recipient address. */
-const contactEndpoint = 'https://formspree.io/f/mnpvlpok';
-const contactForm = document.getElementById('contactForm');
-const contactFields = document.getElementById('contactFields');
-const contactButton = document.getElementById('contactSubmit');
-const contactStatus = document.getElementById('contactStatus');
-if (contactEndpoint) {
-  contactForm.action = contactEndpoint;
-  contactFields.disabled = false;
-}
-contactForm.addEventListener('submit', async (event) => {
-  event.preventDefault();
-  if (!contactEndpoint || !contactForm.reportValidity()) return;
-  contactButton.disabled = true;
-  contactStatus.dataset.state = '';
-  contactStatus.textContent = 'Sending…';
-  try {
-    const response = await fetch(contactEndpoint, {method: 'POST', body: new FormData(contactForm), headers: {'Accept': 'application/json'}});
-    if (!response.ok) throw new Error('Submission failed');
-    contactForm.reset();
-    contactStatus.dataset.state = 'success';
-    contactStatus.textContent = 'Thank you! Your message has been sent.';
-  } catch {
-    contactStatus.dataset.state = 'error';
-    contactStatus.textContent = 'Your message could not be sent. Please try again.';
-  } finally { contactButton.disabled = false; }
-});
-
-
+/* Allow the browser's native POST so Formspree can handle verification and confirmation. */
+(() => {
+  const form = document.getElementById('contactForm');
+  const button = document.getElementById('contactSubmit');
+  const status = document.getElementById('contactStatus');
+  let submitting = false;
+  form.addEventListener('submit', event => {
+    if (submitting) {
+      event.preventDefault();
+      return;
+    }
+    submitting = true;
+    button.disabled = true;
+    status.textContent = 'Continuing to Formspree for confirmation…';
+    // Do not disable form fields or cancel the first submit event.
+  });
+  window.addEventListener('pageshow', () => {
+    submitting = false;
+    button.disabled = false;
+    status.textContent = '';
+  });
+})();
 </script>
 </body>
 </html>
