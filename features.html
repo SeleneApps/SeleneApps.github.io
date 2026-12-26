@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=5">
-<link rel="stylesheet" href="navigation.css?v=4">
+<link rel="stylesheet" href="site.css?v=6">
+<link rel="stylesheet" href="navigation.css?v=5">
 <script src="site.js?v=4" defer></script>
 
 <link rel="canonical" href="https://seleneapps.github.io/features.html">
@@ -52,21 +52,21 @@
     <div class="app-row"><div class="app-info"><span class="app-icon">◉</span><span>Chrome<small>Browser · Web</small></span></div><button class="switch" role="switch" aria-checked="false" aria-label="Block Chrome"></button></div>
     <div class="app-row"><div class="app-info"><span class="app-icon">✉</span><span>WhatsApp<small>Messaging</small></span></div><button class="switch" role="switch" aria-checked="true" aria-label="Block WhatsApp"></button></div>
    </div>
-   <div class="tile-bottom"><span id="blockedCount">3 apps selected</span><span>Illustrative app list</span></div>
+   <div class="tile-bottom"><span id="blockedCount" role="status">3 apps selected</span><span>Illustrative app list</span></div>
   </article>
   <article class="tile reveal" id="timer">
    <div class="tile-top"><span class="tag">02 / DEEP WORK</span><span class="tag light">Focus timer</span></div>
    <h3>Find your rhythm.</h3><p>An optional timed focus session. Try the timer preview without affecting your device.</p>
-   <div class="timer-display" id="timerDisplay">25:00</div>
-   <div class="choices" id="timeChoices"><button class="choice">15m</button><button class="choice active">25m</button><button class="choice">45m</button><button class="choice">60m</button></div>
+   <div class="timer-display" id="timerDisplay" role="timer" aria-live="off">25:00</div>
+   <div class="choices" id="timeChoices"><button class="choice" type="button" aria-pressed="false">15m</button><button class="choice active" type="button" aria-pressed="true">25m</button><button class="choice" type="button" aria-pressed="false">45m</button><button class="choice" type="button" aria-pressed="false">60m</button></div>
    <div class="timer-actions"><button class="play" id="timerPlay" aria-label="Start timer">▶</button><div class="progress"><span id="timerProgress"></span></div></div>
-   <div class="tile-bottom"><span id="timerLabel">Ready when you are</span><span>Timer demo only</span></div>
+   <div class="tile-bottom"><span id="timerLabel" role="status">Ready when you are</span><span>Timer demo only</span></div>
   </article>
   <article class="tile reveal" id="insights">
    <div class="tile-top"><span class="tag">03 / CLARITY</span><span class="tag light">Sample data</span></div>
    <h3>Your time is yours again.</h3>
    <div class="stat-line"><strong>26m+</strong><span>estimated time saved</span></div>
-   <div class="chart" aria-label="Illustrative usage chart, sample values"><div class="barcol"><div class="bar" style="height:42%"></div>M</div><div class="barcol"><div class="bar" style="height:65%"></div>T</div><div class="barcol"><div class="bar" style="height:52%"></div>W</div><div class="barcol"><div class="bar today" style="height:82%"></div>T</div><div class="barcol"><div class="bar" style="height:35%"></div>F</div><div class="barcol"><div class="bar" style="height:60%"></div>S</div><div class="barcol"><div class="bar" style="height:24%"></div>S</div></div>
+   <div class="chart" role="img" aria-label="Illustrative weekly usage chart, sample values"><div class="barcol"><div class="bar" style="height:42%"></div>M</div><div class="barcol"><div class="bar" style="height:65%"></div>T</div><div class="barcol"><div class="bar" style="height:52%"></div>W</div><div class="barcol"><div class="bar today" style="height:82%"></div>T</div><div class="barcol"><div class="bar" style="height:35%"></div>F</div><div class="barcol"><div class="bar" style="height:60%"></div>S</div><div class="barcol"><div class="bar" style="height:24%"></div>S</div></div>
    <span class="privacy">✓ Designed for on-device focus processing</span>
   </article>
  </div></section>
@@ -94,7 +94,7 @@
 document.querySelectorAll('.switch').forEach(s=>s.addEventListener('click',()=>{s.setAttribute('aria-checked',s.getAttribute('aria-checked')!=='true');const count=[...document.querySelectorAll('.switch')].filter(x=>x.getAttribute('aria-checked')==='true').length;document.getElementById('blockedCount').textContent=count+' apps selected'}));
 let duration=25*60,remaining=duration,interval=null;const display=document.getElementById('timerDisplay'),play=document.getElementById('timerPlay'),progress=document.getElementById('timerProgress'),label=document.getElementById('timerLabel');
 function renderTimer(){display.textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');progress.style.width=((duration-remaining)/duration*100)+'%'}
-document.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{if(interval)clearInterval(interval);interval=null;play.textContent='▶';play.setAttribute('aria-label','Start timer');document.querySelectorAll('.choice').forEach(x=>x.classList.remove('active'));c.classList.add('active');duration=parseInt(c.textContent)*60;remaining=duration;label.textContent='Ready when you are';renderTimer()}));
+document.querySelectorAll('.choice').forEach(c=>c.addEventListener('click',()=>{if(interval)clearInterval(interval);interval=null;play.textContent='▶';play.setAttribute('aria-label','Start timer');document.querySelectorAll('.choice').forEach(x=>{x.classList.toggle('active',x===c);x.setAttribute('aria-pressed',String(x===c))});duration=parseInt(c.textContent)*60;remaining=duration;label.textContent='Ready when you are';renderTimer()}));
 play.addEventListener('click',()=>{if(interval){clearInterval(interval);interval=null;play.textContent='▶';play.setAttribute('aria-label','Resume timer');label.textContent='Session paused';return}if(remaining===0)remaining=duration;play.textContent='Ⅱ';play.setAttribute('aria-label','Pause timer');label.textContent='Focus session in progress';interval=setInterval(()=>{remaining--;renderTimer();if(remaining<=0){clearInterval(interval);interval=null;play.textContent='↻';play.setAttribute('aria-label','Restart timer');label.textContent='Session complete'}},1000)});
 renderTimer();
 
