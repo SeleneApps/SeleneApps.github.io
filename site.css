@@ -10,15 +10,6 @@
 @media(max-width:800px){.wrap{width:min(100% - 34px,600px)}.nav{height:70px}.navlinks,.nav>.pillbtn{display:none}.menu{display:block}.hero{padding:55px 0 55px;grid-template-columns:1fr;gap:20px}.hero h1{font-size:clamp(53px,12vw,76px)}.hero-visual{min-height:480px}.halo{width:340px;height:340px}.phone{width:300px}.float-note{right:0}.section{padding:60px 0}.section-head{display:block}.section-head p{margin-top:15px}.bento{grid-template-columns:1fr;grid-template-rows:auto}.tile-large{grid-row:auto}.manifesto{grid-template-columns:1fr;padding:36px 27px;gap:20px}.apps{grid-template-columns:1fr}.app-card{min-height:0}.footer-top{align-items:flex-start;flex-direction:column}.footer-bottom{align-items:flex-start;flex-direction:column}.footer-links{gap:14px}.cta{padding:60px 0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-/* Gentle scroll-reveal motion */
-html.js .reveal{opacity:0;transform:translate3d(0,22px,0);transition:opacity .8s cubic-bezier(.22,.61,.36,1),transform .8s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
-html.js .reveal.is-visible{opacity:1;transform:translate3d(0,0,0);will-change:auto}
-html.js .reveal[data-reveal-from="left"]{transform:translate3d(-18px,0,0)}
-html.js .reveal[data-reveal-from="right"]{transform:translate3d(18px,0,0)}
-html.js .reveal[data-reveal-from="left"].is-visible,html.js .reveal[data-reveal-from="right"].is-visible{transform:translate3d(0,0,0)}
-@media(prefers-reduced-motion:reduce){html.js .reveal,html.js .reveal.is-visible{opacity:1;transform:none;transition:none;will-change:auto}}
-
-
 /* Contact */
 .contact-panel{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,6vw,80px);align-items:start;background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(25px,5vw,56px);box-shadow:var(--shadow)}
 .contact-copy h2{margin:12px 0 16px}.contact-copy p{color:var(--muted);max-width:320px;margin:0;line-height:1.75}
@@ -165,7 +156,6 @@ section[id],article[id],div[id]{scroll-margin-top:24px}
 .launch-card .launch-note,.contact-note,.contact-status{font-size:13px;line-height:1.55}
 .waitlist-row .pillbtn,.contact-form .pillbtn{min-height:48px;font-size:14px}
 .tile-bottom{gap:12px;flex-wrap:wrap}
-html.js .reveal:focus-within,html.js .reveal:target{opacity:1;transform:none;transition:none;will-change:auto}
 @media(max-width:800px){
  .hero{padding-top:38px;gap:18px}
  .hero .lead,.subhero .lead{font-size:16px;line-height:1.65}

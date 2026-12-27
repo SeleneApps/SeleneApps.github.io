@@ -66,22 +66,71 @@
       if(event.matches&&heightAnimation)finish(targetOpen);
     });
   });
-  // Reveal sections as they enter the viewport; once revealed, they stay visible.
-document.documentElement.classList.add('js');
-document.querySelectorAll('[data-reveal-group]').forEach(group=>{
-  [...group.children].forEach((item,index)=>{
-    if(!item.classList.contains('reveal')) item.classList.add('reveal');
-    item.style.transitionDelay=(Math.min(index,4)*110)+'ms';
-  });
-});
-if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-  const revealObserver=new IntersectionObserver((entries,observer)=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}
+  // One-way motion system: no scroll handlers, timers, canvas or dependencies.
+  const header=document.querySelector('.site-nav');
+  if(header&&'IntersectionObserver' in window){
+    const sentinel=document.createElement('span');
+    sentinel.setAttribute('aria-hidden','true');
+    Object.assign(sentinel.style,{position:'absolute',top:'140px',left:'0',width:'1px',height:'1px',pointerEvents:'none'});
+    document.body.prepend(sentinel);
+    new IntersectionObserver(([entry])=>{
+      header.classList.toggle('is-compact',entry.boundingClientRect.top<0);
+    }).observe(sentinel);
+  }
+  const motionTargets=new Set(document.querySelectorAll('.reveal'));
+  document.querySelectorAll('[data-reveal-group]').forEach(group=>{
+    [...group.children].forEach((item,index)=>{
+      motionTargets.add(item);
+      item.style.setProperty('--motion-delay',Math.min(index,3)*65+'ms');
     });
-  },{threshold:0.12,rootMargin:'0px 0px -45px 0px'});
-  document.querySelectorAll('.reveal').forEach(item=>revealObserver.observe(item));
-}else{document.querySelectorAll('.reveal').forEach(item=>item.classList.add('is-visible'));}
-
-
+  });
+  document.querySelectorAll('.faq-item,.site-footer .footer-top,.site-footer .footer-signature').forEach(item=>motionTargets.add(item));
+  const legalHero=document.querySelector('.documents')?.closest('main')?.querySelector('.hero');
+  if(legalHero)motionTargets.add(legalHero); // Legal text itself stays visible.
+  document.querySelectorAll('.values,.feature-summary,.app-list,.chart').forEach(group=>{
+    const children=group.querySelectorAll('.value,.summary-row,.app-row,.bar');
+    children.forEach((item,index)=>item.style.setProperty('--motion-child',Math.min(index,6)*45+'ms'));
+  });
+  const targets=[...motionTargets];
+  let observer=null;
+  function show(item,animate=true){
+    if(!motionTargets.has(item))return;
+    if(observer)observer.unobserve(item);
+    motionTargets.delete(item);
+    item.classList.remove('motion-pending');
+    if(animate&&!reducedMotion.matches)item.classList.add('motion-seen');
+  }
+  // Focus, deep links, and reduced motion never wait for an animation.
+  function showFor(element){
+    if(!element)return;
+    for(const item of [...motionTargets]){
+      if(item===element||item.contains(element))show(item,false);
+    }
+  }
+  function showHash(){
+    try{if(location.hash)showFor(document.getElementById(decodeURIComponent(location.hash.slice(1))));}catch(_){}
+  }
+  document.addEventListener('focusin',event=>showFor(event.target));
+  window.addEventListener('hashchange',showHash);
+  window.addEventListener('pageshow',showHash);
+  if(reducedMotion.addEventListener)reducedMotion.addEventListener('change',event=>{
+    if(event.matches){
+      for(const item of [...motionTargets])show(item,false);
+      observer?.disconnect();
+      document.querySelectorAll('.motion-seen').forEach(item=>item.classList.remove('motion-seen'));
+    }
+  });
+  if('IntersectionObserver' in window&&!reducedMotion.matches){
+    // Create the observer before hiding any offscreen items; above-the-fold remains usable.
+    observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{if(entry.isIntersecting)show(entry.target);});
+    },{threshold:0,rootMargin:'0px 0px -24px 0px'});
+    const initial=targets.map(item=>({item,rect:item.getBoundingClientRect()}));
+    for(const {item,rect} of initial){
+      if(rect.top<window.innerHeight&&rect.bottom>0)show(item,true);
+      else if(rect.bottom<=0)show(item,false);
+      else{item.classList.add('motion-pending');observer.observe(item);}
+    }
+    showHash();
+  }else for(const item of targets)show(item,false);
 })();
