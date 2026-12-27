@@ -149,3 +149,45 @@ section[id],article[id],div[id]{scroll-margin-top:24px}
 .fine,.phone-top,.appgreet span,.mini-label,.phone-foot,.app-info small,.tile-bottom,.barcol{color:var(--muted)}
 .kicker,.overview-index,.phone-foot b,.textlink:hover,.legal-links a:hover{color:#a63d2b}
 .privacy,.contact-status[data-state="success"],.launch-card .contact-status[data-state="success"]{color:#1b6d40}
+
+/* Launch clarity, accessible interactions and readable mobile form controls. */
+.hero-actions .pillbtn,.hero-actions .textlink{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px}
+.hero-actions .pillbtn{font-size:14px;padding:13px 22px}
+.hero-actions .textlink{font-size:14px;text-decoration-thickness:1px}
+.mini-sample{margin-left:auto;font-size:11px;color:var(--muted)}
+.fine{font-size:13px}
+.preview-label{font-size:12px}
+.contact-field label{font-size:14px}
+.contact-field input,.contact-field textarea{font-size:16px;min-height:46px}
+.launch-consent{font-size:14px;cursor:auto;gap:11px}
+.launch-consent input{width:24px;height:24px;min-width:24px;cursor:pointer;margin-top:1px}
+.launch-consent label{cursor:pointer}
+.launch-card .launch-note,.contact-note,.contact-status{font-size:13px;line-height:1.55}
+.waitlist-row .pillbtn,.contact-form .pillbtn{min-height:48px;font-size:14px}
+.tile-bottom{gap:12px;flex-wrap:wrap}
+html.js .reveal:focus-within,html.js .reveal:target{opacity:1;transform:none;transition:none;will-change:auto}
+@media(max-width:800px){
+ .hero{padding-top:38px;gap:18px}
+ .hero .lead,.subhero .lead{font-size:16px;line-height:1.65}
+ .hero-actions{margin-top:22px;gap:10px 18px}
+ .hero-visual{min-height:0;padding:16px 0 22px}
+ .float-note{bottom:42px}
+ .fine,.preview-label,.summary-label,.demo-caption,.overview-index,.tag,.tile-bottom,.app-info small,.barcol{font-size:12px}
+ .fine,.preview-label{line-height:1.5}
+ .section-head p,.demo-section .tile p,.feature-overview .app-card p{font-size:15px}
+ .contact-note,.launch-card .launch-note,.contact-status{font-size:14px}
+ .feature-overview .app-card a,.section-links .textlink,.detail-card .textlink,.contact-teaser-action .textlink{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+ .switch{width:52px;height:44px;padding:4px;flex-shrink:0;border-radius:22px}
+ .switch:after{width:22px;height:22px;border-radius:50%}
+ .switch[aria-checked=true]:after{transform:translateX(22px)}
+ .choice,.play{min-height:44px;min-width:44px;font-size:13px}
+ .faq-answer,.faq-item summary,.detail-card p,.step-card p{font-size:15px}
+ .faq-item summary{min-height:48px}
+}
+@media(max-width:380px){
+ .hero h1{font-size:46px}
+ .hero-visual{padding-top:12px;padding-bottom:24px}
+ .hero-actions .pillbtn,.hero-actions .textlink{flex-basis:100%}
+ .hero-actions .textlink{justify-content:flex-start}
+ .app-row{gap:10px;padding:9px}
+}
