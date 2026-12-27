@@ -59,3 +59,14 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
  .site-nav>.pillbtn{transition:transform .25s,box-shadow .25s,scale .16s ease}
  .site-nav>.pillbtn:active{scale:.97}
 }
+
+/* Keyboard-only page shortcut and touch navigation targets. */
+.skip-link{position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(-150%);padding:12px 18px;border-radius:12px;background:#141414;color:#fff;text-decoration:underline;font:600 16px var(--sans)}
+.skip-link:focus{transform:none}
+.site-nav .menu{width:44px;height:44px}
+@media(max-width:960px){.site-nav .navlinks a{min-height:44px;display:flex;align-items:center;font-size:15px}}
+@media(max-width:800px){
+ .site-footer .footer-links{gap:4px 16px;font-size:14px}
+ .site-footer .footer-links a{min-height:44px;display:inline-flex;align-items:center}
+ .site-footer .footer-bottom{font-size:12px}
+}
