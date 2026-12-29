@@ -3,13 +3,14 @@
   const menu=document.getElementById('siteMenu');
   const links=document.getElementById('mainNavigation');
   if(menu&&links){
-    const desktop=window.matchMedia('(min-width:961px)');
+    const desktop=window.matchMedia('(min-width:1201px)');
     function setMenu(open){
       if(!open&&!desktop.matches&&links.contains(document.activeElement))menu.focus();
       links.classList.toggle('mobile-open',open);
       links.inert=!desktop.matches&&!open;
       menu.setAttribute('aria-expanded',String(open));
-      menu.setAttribute('aria-label',open?'Close navigation':'Open navigation');
+      const labels=({fr:['Ouvrir la navigation','Fermer la navigation'],es:['Abrir navegación','Cerrar navegación']})[document.documentElement.lang]||['Open navigation','Close navigation'];
+      menu.setAttribute('aria-label',labels[Number(open)]);
     }
     menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
     links.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>setMenu(false)));

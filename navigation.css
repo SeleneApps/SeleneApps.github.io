@@ -23,7 +23,7 @@
 .site-footer .footer-signature{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .site-footer .footer-mark{display:block;width:210px;height:40px;color:#171717;overflow:visible}
 .site-footer .footer-signature span{font-size:13px;color:#6f6b63;letter-spacing:-.02em}
-@media(max-width:960px){
+@media(max-width:1200px){
  .site-nav.wrap,.site-footer .wrap{width:min(calc(100% - 34px),850px)}
  .site-nav{min-height:70px;flex-wrap:wrap;gap:12px;padding:8px 0}
  .site-nav>.pillbtn{display:none}
@@ -48,7 +48,7 @@
 .site-nav .menu[aria-expanded=true] .menu-icon>span:first-child{transform:translateY(6px) rotate(45deg)}
 .site-nav .menu[aria-expanded=true] .menu-icon>span:nth-child(2){opacity:0;transform:scaleX(.3)}
 .site-nav .menu[aria-expanded=true] .menu-icon>span:last-child{transform:translateY(-6px) rotate(-45deg)}
-@media(max-width:960px){html.js .site-nav .menu{display:grid}}
+@media(max-width:1200px){html.js .site-nav .menu{display:grid}}
 /* Remove distracting native pointer flashes, without removing keyboard focus. */
 a,button,summary,input,textarea{-webkit-tap-highlight-color:transparent}
 a:focus:not(:focus-visible),button:focus:not(:focus-visible),summary:focus:not(:focus-visible){outline:none}
@@ -64,9 +64,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 .skip-link{position:fixed;top:8px;left:8px;z-index:1000;transform:translateY(-150%);padding:12px 18px;border-radius:12px;background:#141414;color:#fff;text-decoration:underline;font:600 16px var(--sans)}
 .skip-link:focus{transform:none}
 .site-nav .menu{width:44px;height:44px}
-@media(max-width:960px){.site-nav .navlinks a{min-height:44px;display:flex;align-items:center;font-size:15px}}
+@media(max-width:1200px){.site-nav .navlinks a{min-height:44px;display:flex;align-items:center;font-size:15px}}
 @media(max-width:800px){
  .site-footer .footer-links{gap:4px 16px;font-size:14px}
  .site-footer .footer-links a{min-height:44px;display:inline-flex;align-items:center}
  .site-footer .footer-bottom{font-size:12px}
 }
+
+/* First-class, no-JavaScript language links. */
+.language-switcher{display:flex;align-items:center;gap:2px;flex-shrink:0}
+.language-switcher a{display:grid;place-items:center;min-width:44px;min-height:44px;color:#625f58;text-decoration:none;font:600 12px var(--sans);border:1px solid transparent;border-radius:12px}
+.language-switcher a[aria-current=true]{border-color:var(--line);color:#a63d2b;background:var(--card)}
+.language-switcher a:hover{color:#a63d2b}
+.legal-language-note{padding:16px;margin-block:20px;border:1px solid var(--line);border-radius:16px;line-height:1.55;background:var(--card)}
+@media(max-width:1200px){.site-nav{gap:8px}.site-nav .language-switcher{order:1;margin-left:auto}.site-nav .menu{order:2}.site-nav .navlinks{order:3}}
+@media(max-width:430px){.site-nav .menu{margin-left:auto;order:1}.site-nav .language-switcher{order:2;width:100%;margin-left:0;justify-content:center}}
